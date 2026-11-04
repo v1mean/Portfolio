@@ -5,7 +5,6 @@ import ContactForm from '../components/ContactForm';
 import ScrollReveal from '../components/ScrollReveal';
 import { getProjects } from '../api/api';
 
-// ─── PERSONAL DATA ───────────────────────────────────────────────────────────
 export const PERSONAL = {
   name: 'Ngorn Vimean',
   greeting: "Hi, I'm",
