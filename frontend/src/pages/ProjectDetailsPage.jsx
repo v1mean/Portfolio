@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { getProject, resolveAssetUrl } from '../api/api';
 import { projectDetails } from '../data/projectDetails';
+import { CategoryIcon } from '../components/Icons';
 import toast from 'react-hot-toast';
 
 export default function ProjectDetailsPage() {
@@ -127,8 +128,6 @@ export default function ProjectDetailsPage() {
     );
   }
 
-  const emoji = project.category === 'Web' ? '🌐' : project.category === 'Mobile' ? '📱' : '💡';
-
   return (
     <div className="project-details-page" style={{ paddingBottom: '4rem', animation: 'fadeIn 0.5s ease' }}>
       {/* Hero Section */}
@@ -185,8 +184,8 @@ export default function ProjectDetailsPage() {
                 style={{ width: '100%', height: '100%', objectFit: 'contain' }}
               />
             ) : (
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '6rem' }}>
-                <span style={{ fontSize: '6rem' }}>{emoji}</span>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '6rem', color: 'var(--accent-secondary)', opacity: 0.75 }}>
+                <CategoryIcon category={project.category} size={72} />
               </div>
             )}
           </div>

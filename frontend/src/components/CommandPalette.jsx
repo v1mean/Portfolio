@@ -1,19 +1,30 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
+import {
+  IconHome,
+  IconUser,
+  IconFolder,
+  IconBriefcase,
+  IconFileText,
+  IconMail,
+  IconSettings,
+  IconContrast,
+  IconGithub,
+} from './Icons';
 
 const COMMANDS = [
-  { id: 'home', icon: '🏠', label: 'Go to Home', desc: 'Back to the main page', section: 'Navigation', path: '/' },
-  { id: 'about', icon: '👤', label: 'Go to About', desc: 'Learn about Ngorn Vimean', section: 'Navigation', path: '/about' },
-  { id: 'projects', icon: '📁', label: 'Go to Projects', desc: 'View all projects', section: 'Navigation', path: '/projects' },
-  { id: 'experience', icon: '💼', label: 'Go to Experience', desc: 'Education & work history', section: 'Navigation', path: '/experience' },
-  { id: 'blog', icon: '✍️', label: 'Go to Blog', desc: 'Read articles', section: 'Navigation', path: '/blog' },
-  { id: 'contact', icon: '📬', label: 'Contact Me', desc: 'Get in touch', section: 'Navigation', action: 'contact' },
-  { id: 'admin', icon: '⚙️', label: 'Admin Panel', desc: 'Manage projects & messages', section: 'Navigation', path: '/admin' },
-  { id: 'theme', icon: '🌓', label: 'Toggle Dark/Light Mode', desc: 'Switch color scheme', section: 'Actions', action: 'theme' },
-  { id: 'resume', icon: '📄', label: 'Download Résumé', desc: 'Get Ngorn Vimean\'s CV', section: 'Actions', action: 'resume' },
-  { id: 'github', icon: '🐙', label: 'Open GitHub', desc: 'github.com/v1mean', section: 'Actions', action: 'github' },
-  { id: 'email', icon: '📧', label: 'Send Email', desc: 'meanv081@gmail.com', section: 'Actions', action: 'email' },
+  { id: 'home', icon: <IconHome size={16} />, label: 'Go to Home', desc: 'Back to the main page', section: 'Navigation', path: '/' },
+  { id: 'about', icon: <IconUser size={16} />, label: 'Go to About', desc: 'Learn about Ngorn Vimean', section: 'Navigation', path: '/about' },
+  { id: 'projects', icon: <IconFolder size={16} />, label: 'Go to Projects', desc: 'View all projects', section: 'Navigation', path: '/projects' },
+  { id: 'experience', icon: <IconBriefcase size={16} />, label: 'Go to Experience', desc: 'Education & work history', section: 'Navigation', path: '/experience' },
+  { id: 'blog', icon: <IconFileText size={16} />, label: 'Go to Blog', desc: 'Read articles', section: 'Navigation', path: '/blog' },
+  { id: 'contact', icon: <IconMail size={16} />, label: 'Contact Me', desc: 'Get in touch', section: 'Navigation', action: 'contact' },
+  { id: 'admin', icon: <IconSettings size={16} />, label: 'Admin Panel', desc: 'Manage projects & messages', section: 'Navigation', path: '/admin' },
+  { id: 'theme', icon: <IconContrast size={16} />, label: 'Toggle Dark/Light Mode', desc: 'Switch color scheme', section: 'Actions', action: 'theme' },
+  { id: 'resume', icon: <IconFileText size={16} />, label: 'Download Résumé', desc: 'Get Ngorn Vimean\'s CV', section: 'Actions', action: 'resume' },
+  { id: 'github', icon: <IconGithub size={16} />, label: 'Open GitHub', desc: 'github.com/v1mean', section: 'Actions', action: 'github' },
+  { id: 'email', icon: <IconMail size={16} />, label: 'Send Email', desc: 'meanv081@gmail.com', section: 'Actions', action: 'email' },
 ];
 
 export default function CommandPalette({ open, onClose }) {
@@ -113,7 +124,7 @@ export default function CommandPalette({ open, onClose }) {
                 <div className="command-palette-section-label">{section}</div>
                 {filtered
                   .filter((c) => c.section === section)
-                  .map((cmd, i) => {
+                  .map((cmd) => {
                     const globalIdx = filtered.indexOf(cmd);
                     return (
                       <div

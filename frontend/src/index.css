@@ -755,9 +755,11 @@ input, textarea, select { font-family: var(--font-sans); }
 .contact-item-icon {
   width: 44px; height: 44px;
   display: flex; align-items: center; justify-content: center;
-  background: rgba(124,58,237,0.12);
+  background: rgba(37, 99, 235, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.2);
   border-radius: var(--radius-md);
-  font-size: 1.2rem; flex-shrink: 0;
+  color: var(--accent-secondary);
+  flex-shrink: 0;
 }
 
 .contact-item-text strong { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.15rem; }
@@ -903,7 +905,7 @@ select.form-control { cursor: pointer; }
 }
 
 .empty-state { text-align: center; padding: var(--space-3xl); color: var(--text-muted); }
-.empty-state-icon { font-size: 3rem; margin-bottom: var(--space-md); }
+.empty-state-icon { display: flex; align-items: center; justify-content: center; color: var(--text-muted); opacity: 0.7; margin-bottom: var(--space-md); }
 .empty-state h3 { font-size: 1.2rem; font-weight: 600; color: var(--text-secondary); margin-bottom: var(--space-sm); }
 
 /* ===========================
@@ -983,7 +985,15 @@ select.form-control { cursor: pointer; }
 }
 
 .service-card:hover { border-color: var(--border-accent); transform: translateY(-3px); box-shadow: var(--shadow-md); }
-.service-card-icon { font-size: 1.5rem; margin-bottom: var(--space-sm); }
+.service-card-icon {
+  width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(37, 99, 235, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  border-radius: var(--radius-md);
+  color: var(--accent-secondary);
+  margin-bottom: var(--space-md);
+}
 .service-card-title { font-size: 0.95rem; font-weight: 700; margin-bottom: var(--space-xs); }
 .service-card-desc { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.6; }
 
@@ -1137,7 +1147,8 @@ select.form-control { cursor: pointer; }
   display: flex; align-items: center; justify-content: center;
   background: var(--surface);
   border-radius: var(--radius-sm);
-  font-size: 0.9rem; flex-shrink: 0;
+  color: var(--accent-secondary);
+  flex-shrink: 0;
 }
 
 .command-palette-item-label { font-size: 0.92rem; font-weight: 500; }
@@ -1509,8 +1520,15 @@ select.form-control { cursor: pointer; }
 }
 
 .skill-card-icon {
-  font-size: 1.35rem;
-  line-height: 1;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md);
+  background: rgba(37, 99, 235, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  color: var(--accent-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .skill-card-index {
@@ -1698,7 +1716,7 @@ select.form-control { cursor: pointer; }
 }
 
 /* ============================================================
-   🎨 UI EFFECTS — Cursor, Particles, Blobs, Transitions, Tilt
+   UI EFFECTS — Cursor, Particles, Blobs, Transitions, Tilt
    ============================================================ */
 
 /* ── Hide system cursor on desktop ── */
@@ -1941,7 +1959,7 @@ select.form-control { cursor: pointer; }
 }
 
 /* ============================================================
-   🎞️  SCROLL REVEAL
+   SCROLL REVEAL
    ============================================================ */
 
 /* — Hidden (initial) state — */

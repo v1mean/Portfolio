@@ -48,10 +48,10 @@ $ echo "Let's get you back on track..."`}
 
         <div className="not-found-actions">
           <Link to="/" className="btn btn-primary" id="not-found-home-btn">
-            🏠 Go Home
+            Go Home
           </Link>
           <Link to="/projects" className="btn btn-outline" id="not-found-projects-btn">
-            📁 View Projects
+            View Projects
           </Link>
         </div>
 

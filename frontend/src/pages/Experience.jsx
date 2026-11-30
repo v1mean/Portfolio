@@ -1,4 +1,5 @@
 import ScrollReveal from '../components/ScrollReveal';
+import { IconCode, IconCloud, IconLayers, IconDatabase } from '../components/Icons';
 
 const TIMELINE = [
   {
@@ -6,7 +7,6 @@ const TIMELINE = [
     title: "Bachelor's Degree — Software Engineering",
     org: 'Cambodia University of Technology',
     type: 'education',
-    icon: '🎓',
     desc: "Expected graduation with a Bachelor's in Software Engineering. Studying algorithms, data structures, system design, web development, databases, and software architecture.",
     tags: ['Software Engineering', 'Algorithms', 'System Design'],
     status: 'In Progress',
@@ -16,7 +16,6 @@ const TIMELINE = [
     title: 'First Full-Stack Project',
     org: 'Cambodia University of Technology',
     type: 'project',
-    icon: '🚀',
     desc: 'Built a complete full-stack web application as a university internship project using Node.js, Express, and MongoDB. This project solidified my understanding of the MERN stack and REST APIs.',
     tags: ['Node.js', 'MongoDB', 'Express', 'React'],
     status: 'Milestone',
@@ -26,7 +25,6 @@ const TIMELINE = [
     title: "Started Bachelor's Degree",
     org: 'Cambodia University of Technology',
     type: 'education',
-    icon: '📚',
     desc: 'Enrolled in the Software Engineering program, beginning the journey into formal computer science education alongside continued self-study.',
     tags: ['C/C++', 'Mathematics', 'OOP'],
     status: 'Milestone',
@@ -36,7 +34,6 @@ const TIMELINE = [
     title: 'Started Coding Journey',
     org: 'Self-Taught',
     type: 'education',
-    icon: '🌱',
     desc: 'Began learning programming with Python and HTML/CSS. Discovered a passion for web development and started building small projects while completing high school.',
     tags: ['Python', 'HTML', 'CSS', 'JavaScript'],
     status: 'Milestone',
@@ -46,7 +43,6 @@ const TIMELINE = [
     title: 'High School Diploma',
     org: 'High School Cambodia',
     type: 'education',
-    icon: '📜',
     desc: 'Completed high school education with Grade B, with a focus on mathematics and sciences. Laid the foundation for further studies in software engineering.',
     tags: ['Mathematics', 'Sciences'],
     status: 'Completed',
@@ -54,10 +50,10 @@ const TIMELINE = [
 ];
 
 const CERTIFICATIONS = [
-  { icon: '⚛️', title: 'Meta Front-End Developer', issuer: 'Coursera / Meta', year: '2023', color: '#0066ff' },
-  { icon: '☁️', title: 'AWS Cloud Practitioner', issuer: 'Amazon Web Services', year: '2024', color: '#ff9900' },
-  { icon: '🐍', title: 'Python for Everybody', issuer: 'Coursera / UMich', year: '2022', color: '#306998' },
-  { icon: '🗄️', title: 'MongoDB Basics', issuer: 'MongoDB University', year: '2023', color: '#13aa52' },
+  { icon: <IconCode size={18} />, title: 'Meta Front-End Developer', issuer: 'Coursera / Meta', year: '2023', color: '#0066ff' },
+  { icon: <IconCloud size={18} />, title: 'AWS Cloud Practitioner', issuer: 'Amazon Web Services', year: '2024', color: '#ff9900' },
+  { icon: <IconLayers size={18} />, title: 'Python for Everybody', issuer: 'Coursera / UMich', year: '2022', color: '#306998' },
+  { icon: <IconDatabase size={18} />, title: 'MongoDB Basics', issuer: 'MongoDB University', year: '2023', color: '#13aa52' },
 ];
 
 const TYPE_COLORS = {
@@ -91,9 +87,14 @@ export default function Experience() {
           {/* Legend */}
           <ScrollReveal variant="fade" delay={80}>
             <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center', marginBottom: '3rem' }}>
-              {[['education', '🎓', 'Education'], ['work', '💼', 'Work'], ['project', '🚀', 'Project']].map(([key, icon, label]) => (
+              {[
+                ['education', '#7c3aed', 'Education'],
+                ['work', '#06b6d4', 'Work'],
+                ['project', '#10b981', 'Project'],
+              ].map(([key, dotColor, label]) => (
                 <div key={key} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.4rem 0.9rem', background: TYPE_COLORS[key], border: `1px solid ${TYPE_BORDER[key]}`, borderRadius: 'var(--radius-full)', fontSize: '0.82rem', fontWeight: 500 }}>
-                  {icon} {label}
+                  <span style={{ width: 8, height: 8, borderRadius: '50%', background: dotColor }} />
+                  {label}
                 </div>
               ))}
             </div>
@@ -106,19 +107,16 @@ export default function Experience() {
                 <ScrollReveal key={i} variant="left" delay={i * 100}>
                   <div className="timeline-item">
                     <div className="timeline-card" style={{ borderLeft: `3px solid ${TYPE_BORDER[item.type]}` }}>
-                      <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.75rem' }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                          <span style={{ fontSize: '1.5rem' }}>{item.icon}</span>
-                          <div>
-                            <div className="timeline-date">{item.year}</div>
-                            <h3 className="timeline-title" style={{ marginBottom: 0 }}>{item.title}</h3>
-                          </div>
+                      <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.5rem' }}>
+                        <div>
+                          <div className="timeline-date">{item.year}</div>
+                          <h3 className="timeline-title" style={{ marginBottom: 0 }}>{item.title}</h3>
                         </div>
                         <span style={{ padding: '0.2rem 0.6rem', background: TYPE_COLORS[item.type], border: `1px solid ${TYPE_BORDER[item.type]}`, borderRadius: 'var(--radius-full)', fontSize: '0.72rem', fontWeight: 600, whiteSpace: 'nowrap' }}>
                           {item.status}
                         </span>
                       </div>
-                      <div className="timeline-institution">📍 {item.org}</div>
+                      <div className="timeline-institution">{item.org}</div>
                       <p className="timeline-desc" style={{ marginBottom: '1rem' }}>{item.desc}</p>
                       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
                         {item.tags.map((tag, j) => (
@@ -145,7 +143,7 @@ export default function Experience() {
             {CERTIFICATIONS.map((cert, i) => (
               <ScrollReveal key={i} variant="scale" delay={i * 80}>
                 <div className="timeline-card" style={{ display: 'flex', gap: '1rem', alignItems: 'flex-start', height: '100%' }}>
-                  <div style={{ width: 40, height: 40, background: `${cert.color}20`, border: `1px solid ${cert.color}40`, borderRadius: 'var(--radius-md)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.1rem', flexShrink: 0 }}>
+                  <div style={{ width: 40, height: 40, background: `${cert.color}18`, border: `1px solid ${cert.color}40`, borderRadius: 'var(--radius-md)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: cert.color, flexShrink: 0 }}>
                     {cert.icon}
                   </div>
                   <div>
@@ -162,7 +160,7 @@ export default function Experience() {
           <ScrollReveal variant="up" delay={100}>
             <div className="resume-banner" style={{ maxWidth: 700, margin: '0 auto' }}>
               <div className="resume-banner-text">
-                <h3>📄 Download My Full Résumé</h3>
+                <h3>Download My Full Résumé</h3>
                 <p>A complete overview of my education, projects, skills, and experience.</p>
               </div>
               <a href="/resume.pdf" download="NgornVimean_Resume.pdf" className="btn btn-primary" id="experience-download-resume-btn">

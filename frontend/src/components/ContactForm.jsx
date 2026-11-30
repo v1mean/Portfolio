@@ -13,7 +13,7 @@ export default function ContactForm() {
     setLoading(true);
     try {
       await sendMessage(form);
-      toast.success('Message sent successfully! I\'ll get back to you soon. 🚀');
+      toast.success("Message sent successfully. I'll get back to you soon.");
       setForm({ name: '', email: '', subject: '', message: '' });
     } catch (err) {
       toast.error(err.response?.data?.message || 'Failed to send message. Please try again.');

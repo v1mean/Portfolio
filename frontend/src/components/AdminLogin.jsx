@@ -18,11 +18,11 @@ export default function AdminLogin({ onLogin }) {
       const res = await loginAdmin(password);
       if (res.data.success && res.data.token) {
         localStorage.setItem('adminToken', res.data.token);
-        toast.success('Access Granted! 🔓');
+        toast.success('Access granted');
         onLogin();
       }
-    } catch (error) {
-      toast.error('Invalid Password! 🚫');
+    } catch {
+      toast.error('Invalid password');
     } finally {
       setLoading(false);
     }
@@ -53,7 +53,7 @@ export default function AdminLogin({ onLogin }) {
             style={{ width: '100%', marginTop: '1rem' }}
             disabled={loading}
           >
-            {loading ? 'Authenticating...' : 'Unlock Dashboard 🔑'}
+            {loading ? 'Authenticating...' : 'Unlock Dashboard'}
           </button>
         </form>
       </div>

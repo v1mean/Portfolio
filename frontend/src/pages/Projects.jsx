@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import ProjectCard from '../components/ProjectCard';
 import ScrollReveal from '../components/ScrollReveal';
+import { IconSearch } from '../components/Icons';
 import { getProjects } from '../api/api';
 
 const CATEGORIES = ['All', 'Web', 'Mobile', 'Backend', 'AI/ML', 'Other'];
@@ -133,7 +134,7 @@ export default function Projects() {
           </div>
         ) : (
           <div className="empty-state">
-            <div className="empty-state-icon">🔍</div>
+            <div className="empty-state-icon"><IconSearch size={36} /></div>
             <h3>No projects found</h3>
             <p>
               {projects.length === 0

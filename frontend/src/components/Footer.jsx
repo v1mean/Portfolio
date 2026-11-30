@@ -8,7 +8,7 @@ export default function Footer() {
       <div className="footer-inner">
         <div>
           <p className="footer-text">
-            © {year} <strong>Ngorn Vimean</strong> — Built with <span>♥</span> using React &amp; Node.js
+            © {year} <strong>Ngorn Vimean</strong> — Built with React &amp; Node.js
           </p>
           <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
             Student ID: 6025010008 | Web Development Final Project

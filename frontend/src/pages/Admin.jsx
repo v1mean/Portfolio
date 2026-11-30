@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react';
 import toast from 'react-hot-toast';
-import ProjectCard from '../components/ProjectCard';
 import {
   getProjects, createProject, updateProject, deleteProject, seedProjects, uploadImage,
-  getMessages, markMessageRead, deleteMessage, verifyAdmin
+  getMessages, markMessageRead, deleteMessage, verifyAdmin, resolveAssetUrl
 } from '../api/api';
+import { IconFolder, IconInbox, IconTrash } from '../components/Icons';
 import AdminLogin from '../components/AdminLogin';
 
 const EMPTY_FORM = {
@@ -164,10 +164,10 @@ export default function Admin() {
     try {
       if (editingId) {
         await updateProject(editingId, payload);
-        toast.success('Project updated! ✅');
+        toast.success('Project updated');
       } else {
         await createProject(payload);
-        toast.success('Project created! 🚀');
+        toast.success('Project created');
       }
       closeForm();
       fetchProjects();
@@ -193,7 +193,7 @@ export default function Admin() {
     if (!confirm('This will replace ALL existing projects with sample data. Continue?')) return;
     try {
       await seedProjects();
-      toast.success('Sample projects seeded! 🌱');
+      toast.success('Sample projects seeded');
       fetchProjects();
     } catch {
       toast.error('Seeding failed.');
@@ -227,13 +227,13 @@ export default function Admin() {
       <div className="container">
         {/* Header */}
         <div className="admin-header">
-          <h1 className="admin-title">⚙️ Admin Dashboard</h1>
+          <h1 className="admin-title">Admin Dashboard</h1>
           <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
-            <button className="btn btn-outline btn-sm" onClick={handleLogout}>🚪 Logout</button>
+            <button className="btn btn-outline btn-sm" onClick={handleLogout}>Logout</button>
             {activeTab === 'projects' && (
               <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
                 <button className="btn btn-outline btn-sm" onClick={handleSeed} id="seed-btn">
-                  🌱 Seed Sample Data
+                  Seed Sample Data
                 </button>
                 <button className="btn btn-primary" onClick={openCreate} id="create-project-btn">
                   + Add Project
@@ -250,14 +250,14 @@ export default function Admin() {
             onClick={() => setActiveTab('projects')}
             id="tab-projects"
           >
-            📁 Projects ({projects.length})
+            Projects ({projects.length})
           </button>
           <button
             className={`admin-tab ${activeTab === 'messages' ? 'active' : ''}`}
             onClick={() => setActiveTab('messages')}
             id="tab-messages"
           >
-            📬 Messages {unreadCount > 0 && `(${unreadCount} new)`}
+            Messages {unreadCount > 0 && `(${unreadCount} new)`}
           </button>
         </div>
 
@@ -269,8 +269,8 @@ export default function Admin() {
               <div className="modal-overlay" onClick={(e) => e.target === e.currentTarget && closeForm()}>
                 <div className="modal">
                   <div className="modal-header">
-                    <h3>{editingId ? '✏️ Edit Project' : '➕ Add New Project'}</h3>
-                    <button className="modal-close" onClick={closeForm}>✕</button>
+                    <h3>{editingId ? 'Edit Project' : 'Add New Project'}</h3>
+                    <button className="modal-close" onClick={closeForm} aria-label="Close">×</button>
                   </div>
                   <form onSubmit={handleSubmit} id="project-form">
                     <div className="form-row">
@@ -312,7 +312,7 @@ export default function Admin() {
                             className="btn btn-outline btn-sm" 
                             style={{ margin: 0, cursor: uploadingImage ? 'not-allowed' : 'pointer', opacity: uploadingImage ? 0.7 : 1 }}
                           >
-                            {uploadingImage ? '⏳ Uploading...' : '📁 Select Image'}
+                            {uploadingImage ? 'Uploading...' : 'Select Image'}
                           </label>
                           <input 
                             type="file" 
@@ -326,7 +326,7 @@ export default function Admin() {
                         {form.imageUrl && (
                           <div style={{ marginTop: '0.75rem', position: 'relative', width: 'fit-content' }}>
                             <img 
-                              src={form.imageUrl.startsWith('http') ? form.imageUrl : (import.meta.env.PROD ? form.imageUrl : `http://localhost:5000${form.imageUrl}`)} 
+                              src={resolveAssetUrl(form.imageUrl)} 
                               alt="Preview" 
                               style={{ width: '120px', height: '80px', objectFit: 'cover', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border)' }} 
                             />
@@ -334,8 +334,9 @@ export default function Admin() {
                               type="button" 
                               onClick={() => setForm(prev => ({ ...prev, imageUrl: '' }))}
                               style={{ position: 'absolute', top: -8, right: -8, background: 'var(--error)', color: 'white', border: 'none', borderRadius: '50%', width: 24, height: 24, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14 }}
+                              aria-label="Remove image"
                             >
-                              ✕
+                              ×
                             </button>
                           </div>
                         )}
@@ -390,14 +391,14 @@ export default function Admin() {
                             )}
                           </div>
                         </td>
-                        <td>{p.featured ? '⭐ Yes' : '—'}</td>
+                        <td>{p.featured ? 'Yes' : '—'}</td>
                         <td>
                           <div className="table-actions">
                             <button className="btn btn-outline btn-sm" onClick={() => openEdit(p)} id={`admin-edit-${p._id}`}>
-                              ✏️ Edit
+                              Edit
                             </button>
                             <button className="btn btn-danger btn-sm" onClick={() => handleDelete(p._id)} id={`admin-delete-${p._id}`}>
-                              🗑️ Delete
+                              Delete
                             </button>
                           </div>
                         </td>
@@ -408,7 +409,7 @@ export default function Admin() {
               </div>
             ) : (
               <div className="empty-state">
-                <div className="empty-state-icon">📂</div>
+                <div className="empty-state-icon"><IconFolder size={36} /></div>
                 <h3>No projects yet</h3>
                 <p>Click "Add Project" or "Seed Sample Data" to get started.</p>
               </div>
@@ -435,8 +436,8 @@ export default function Admin() {
                           Mark Read
                         </button>
                       )}
-                      <button className="btn btn-danger btn-sm" onClick={() => handleDeleteMessage(m._id)}>
-                        🗑️
+                      <button className="btn btn-danger btn-sm" onClick={() => handleDeleteMessage(m._id)} aria-label="Delete message">
+                        <IconTrash size={14} />
                       </button>
                     </div>
                   </div>
@@ -446,7 +447,7 @@ export default function Admin() {
               ))
             ) : (
               <div className="empty-state">
-                <div className="empty-state-icon">📭</div>
+                <div className="empty-state-icon"><IconInbox size={36} /></div>
                 <h3>No messages yet</h3>
                 <p>Messages sent through the contact form will appear here.</p>
               </div>

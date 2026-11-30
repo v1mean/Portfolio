@@ -1,20 +1,12 @@
 import { useRef, useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { resolveAssetUrl } from '../api/api';
-
-const PROJECT_EMOJIS = {
-  Web: '🌐',
-  Mobile: '📱',
-  Backend: '⚙️',
-  'AI/ML': '🤖',
-  Other: '💡',
-};
+import { CategoryIcon } from './Icons';
 
 export default function ProjectCard({ project, onEdit, onDelete, isAdmin = false }) {
   const cardRef = useRef(null);
   const glowRef = useRef(null);
   const navigate = useNavigate();
-  const emoji = PROJECT_EMOJIS[project.category] || '💡';
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
   useEffect(() => {
@@ -110,7 +102,9 @@ export default function ProjectCard({ project, onEdit, onDelete, isAdmin = false
               style={{ width: '100%', height: '100%', objectFit: 'cover' }}
             />
           ) : (
-            <span style={{ fontSize: '3.5rem' }}>{emoji}</span>
+            <span style={{ color: 'var(--accent-secondary)', opacity: 0.75, display: 'flex' }}>
+              <CategoryIcon category={project.category} size={44} />
+            </span>
           )}
           <span className="project-card-badge">{project.category}</span>
         </div>
@@ -143,8 +137,8 @@ export default function ProjectCard({ project, onEdit, onDelete, isAdmin = false
             )}
             {isAdmin && (
               <>
-                <button onClick={() => onEdit(project)} className="btn btn-outline btn-sm">✏️ Edit</button>
-                <button onClick={() => onDelete(project._id)} className="btn btn-danger btn-sm">🗑️ Delete</button>
+                <button onClick={() => onEdit(project)} className="btn btn-outline btn-sm">Edit</button>
+                <button onClick={() => onDelete(project._id)} className="btn btn-danger btn-sm">Delete</button>
               </>
             )}
           </div>

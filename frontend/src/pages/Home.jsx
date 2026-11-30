@@ -4,6 +4,17 @@ import ProjectCard from '../components/ProjectCard';
 import ContactForm from '../components/ContactForm';
 import ScrollReveal from '../components/ScrollReveal';
 import HeroVisual from '../components/HeroVisual';
+import {
+  IconCode,
+  IconServer,
+  IconDatabase,
+  IconWrench,
+  IconFolder,
+  IconMail,
+  IconSend,
+  IconMapPin,
+  IconGithub,
+} from '../components/Icons';
 import { getProjects } from '../api/api';
 
 export const PERSONAL = {
@@ -22,22 +33,22 @@ export const PERSONAL = {
 
 const SKILLS = [
   {
-    icon: '⚛️',
+    icon: <IconCode size={20} />,
     title: 'Frontend Development',
     tags: ['React', 'JavaScript (ES6+)', 'HTML5', 'CSS3', 'Tailwind CSS', 'Vite', 'React Router'],
   },
   {
-    icon: '⚙️',
+    icon: <IconServer size={20} />,
     title: 'Backend Development',
     tags: ['Node.js', 'Express.js', 'REST API', 'Python', 'Java', 'C/C++'],
   },
   {
-    icon: '🗄️',
+    icon: <IconDatabase size={20} />,
     title: 'Database & Cloud',
     tags: ['MongoDB', 'MySQL', 'Redis', 'AWS', 'Vercel', 'Firebase', 'Website Hosting'],
   },
   {
-    icon: '🛠️',
+    icon: <IconWrench size={20} />,
     title: 'Tools & Workflow',
     tags: ['Git', 'GitHub', 'VSCode', 'Figma', 'Antigravity', 'Codex', 'Postman'],
   },
@@ -250,7 +261,7 @@ export default function Home() {
             </div>
           ) : (
             <div className="empty-state">
-              <div className="empty-state-icon">📂</div>
+              <div className="empty-state-icon"><IconFolder size={36} /></div>
               <h3>No projects seeded yet</h3>
               <p>Go to <Link to="/admin" style={{ color: 'var(--accent-secondary)' }}>Admin</Link> → click &quot;Seed Sample Data&quot;.</p>
             </div>
@@ -280,7 +291,7 @@ export default function Home() {
                       <div className="timeline-card">
                         <div className="timeline-date">{item.date}</div>
                         <h3 className="timeline-title">{item.title}</h3>
-                        <div className="timeline-institution">📍 {item.institution}</div>
+                        <div className="timeline-institution">{item.institution}</div>
                         <p className="timeline-desc">{item.desc}</p>
                       </div>
                     </div>
@@ -367,10 +378,10 @@ export default function Home() {
               </ScrollReveal>
               <div className="contact-items">
                 {[
-                  { icon: '📧', label: 'Email', value: PERSONAL.email },
-                  { icon: '📱', label: 'Telegram', value: PERSONAL.phone },
-                  { icon: '📍', label: 'Location', value: PERSONAL.location },
-                  { icon: '🐙', label: 'GitHub', value: 'github.com/v1mean' },
+                  { icon: <IconMail size={18} />, label: 'Email', value: PERSONAL.email },
+                  { icon: <IconSend size={18} />, label: 'Telegram', value: PERSONAL.phone },
+                  { icon: <IconMapPin size={18} />, label: 'Location', value: PERSONAL.location },
+                  { icon: <IconGithub size={18} />, label: 'GitHub', value: 'github.com/v1mean' },
                 ].map((item, i) => (
                   <ScrollReveal key={i} variant="left" delay={80 + i * 80}>
                     <div className="contact-item">

@@ -1,32 +1,47 @@
-import { Link } from 'react-router-dom';
 import ScrollReveal from '../components/ScrollReveal';
+import {
+  IconGlobe,
+  IconServer,
+  IconDatabase,
+  IconBug,
+  IconZap,
+  IconCloud,
+  IconGraduationCap,
+  IconMapPin,
+  IconMail,
+  IconSend,
+  IconClock,
+  IconAward,
+  IconGithub,
+  IconFileText,
+} from '../components/Icons';
 import { PERSONAL } from './Home';
 
 const SERVICES = [
-  { icon: '🌐', title: 'Web Development', desc: 'Full-stack web applications with React, Node.js, and modern CSS frameworks.' },
-  { icon: '⚙️', title: 'API Development', desc: 'Scalable RESTful APIs with Express.js, proper authentication, and documentation.' },
-  { icon: '🗄️', title: 'Database Design', desc: 'Efficient database schemas with MongoDB, MySQL, and Redis for caching.' },
-  { icon: '🐛', title: 'Bug Fixing', desc: 'Debugging and fixing issues in existing codebases quickly and efficiently.' },
-  { icon: '⚡', title: 'Performance Optimization', desc: 'Lighthouse 90+ scores, lazy loading, and bundle optimization.' },
-  { icon: '☁️', title: 'Deployment', desc: 'Cloud deployment on AWS, Vercel, and Firebase with CI/CD pipelines.' },
+  { icon: <IconGlobe size={20} />, title: 'Web Development', desc: 'Full-stack web applications with React, Node.js, and modern CSS frameworks.' },
+  { icon: <IconServer size={20} />, title: 'API Development', desc: 'Scalable RESTful APIs with Express.js, proper authentication, and documentation.' },
+  { icon: <IconDatabase size={20} />, title: 'Database Design', desc: 'Efficient database schemas with MongoDB, MySQL, and Redis for caching.' },
+  { icon: <IconBug size={20} />, title: 'Bug Fixing', desc: 'Debugging and fixing issues in existing codebases quickly and efficiently.' },
+  { icon: <IconZap size={20} />, title: 'Performance Optimization', desc: 'Lighthouse 90+ scores, lazy loading, and bundle optimization.' },
+  { icon: <IconCloud size={20} />, title: 'Deployment', desc: 'Cloud deployment on AWS, Vercel, and Firebase with CI/CD pipelines.' },
 ];
 
 const FUN_FACTS = [
-  "🖥️ I've been coding for 3+ years",
-  "☕ Powered by coffee and curiosity",
-  "🌙 Best work done late at night",
-  "📚 Currently learning system design",
-  "🎮 I enjoy game development as a hobby",
-  "🌏 Based in beautiful Cambodia",
+  "3+ years of coding",
+  "Powered by coffee and curiosity",
+  "Best work done late at night",
+  "Learning system design",
+  "Game dev as a hobby",
+  "Based in Phnom Penh, Cambodia",
 ];
 
 const INFO_ITEMS = [
-  { label: 'Student ID', value: PERSONAL.studentId, icon: '🎓' },
-  { label: 'Location', value: PERSONAL.location, icon: '📍' },
-  { label: 'Email', value: PERSONAL.email, icon: '📧' },
-  { label: 'Telegram', value: PERSONAL.phone, icon: '📱' },
-  { label: 'Experience', value: '3+ Years', icon: '⏱️' },
-  { label: 'Graduation', value: '2028 (Expected)', icon: '🎓' },
+  { label: 'Student ID', value: PERSONAL.studentId, icon: <IconGraduationCap size={16} /> },
+  { label: 'Location', value: PERSONAL.location, icon: <IconMapPin size={16} /> },
+  { label: 'Email', value: PERSONAL.email, icon: <IconMail size={16} /> },
+  { label: 'Telegram', value: PERSONAL.phone, icon: <IconSend size={16} /> },
+  { label: 'Experience', value: '3+ Years', icon: <IconClock size={16} /> },
+  { label: 'Graduation', value: '2028 (Expected)', icon: <IconAward size={16} /> },
 ];
 
 export default function About() {
@@ -51,7 +66,7 @@ export default function About() {
             <ScrollReveal variant="left">
               <div className="about-avatar-wrapper">
                 <div className="about-avatar">
-                  <span>👨‍💻</span>
+                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '2.5rem', fontWeight: 800, letterSpacing: '-2px', color: 'var(--accent-secondary)' }}>NV</span>
                 </div>
                 <div className="about-avatar-status">
                   <span className="about-avatar-status-dot" />
@@ -59,13 +74,17 @@ export default function About() {
                 </div>
                 <div className="about-quick-links">
                   <a href={PERSONAL.github} target="_blank" rel="noopener noreferrer" className="btn btn-outline btn-sm" id="about-github-btn">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
-                    </svg>
+                    <IconGithub size={14} />
                     GitHub
                   </a>
-                  <a href={`mailto:${PERSONAL.email}`} className="btn btn-outline btn-sm" id="about-email-btn">📧 Email</a>
-                  <a href="/resume.pdf" download="NgornVimean_Resume.pdf" className="btn btn-primary btn-sm" id="about-resume-btn">📄 Résumé</a>
+                  <a href={`mailto:${PERSONAL.email}`} className="btn btn-outline btn-sm" id="about-email-btn">
+                    <IconMail size={14} />
+                    Email
+                  </a>
+                  <a href="/resume.pdf" download="NgornVimean_Resume.pdf" className="btn btn-primary btn-sm" id="about-resume-btn">
+                    <IconFileText size={14} />
+                    Résumé
+                  </a>
                 </div>
 
                 {/* Info Card */}
@@ -73,7 +92,7 @@ export default function About() {
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                     {INFO_ITEMS.map((item) => (
                       <div key={item.label} style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
-                        <span style={{ fontSize: '1rem', flexShrink: 0, width: '1.25rem' }}>{item.icon}</span>
+                        <span style={{ color: 'var(--accent-secondary)', flexShrink: 0, width: '1.25rem', marginTop: '2px', display: 'flex' }}>{item.icon}</span>
                         <div>
                           <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px' }}>{item.label}</div>
                           <div style={{ fontSize: '0.88rem', color: 'var(--text-primary)' }}>{item.value}</div>
@@ -140,7 +159,7 @@ export default function About() {
                     <p>Download my résumé or reach out directly — let's build something great!</p>
                   </div>
                   <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-                    <a href="/resume.pdf" download="NgornVimean_Resume.pdf" className="btn btn-primary" id="about-download-resume-btn">📄 Download Résumé</a>
+                    <a href="/resume.pdf" download="NgornVimean_Resume.pdf" className="btn btn-primary" id="about-download-resume-btn">Download Résumé</a>
                     <a href="/#contact" className="btn btn-outline" id="about-contact-btn">Get in Touch</a>
                   </div>
                 </div>
