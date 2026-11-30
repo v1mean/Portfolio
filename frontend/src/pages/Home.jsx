@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import ProjectCard from '../components/ProjectCard';
 import ContactForm from '../components/ContactForm';
 import ScrollReveal from '../components/ScrollReveal';
+import HeroVisual from '../components/HeroVisual';
 import { getProjects } from '../api/api';
 
 export const PERSONAL = {
@@ -93,7 +94,7 @@ export default function Home() {
       <section className="hero" id="home">
         <div className="hero-bg" />
         <div className="hero-grid" />
-        <div className="container hero-inner">
+        <div className="container hero-inner hero-split">
           <div className="hero-content">
             <div className="hero-badge">
               <span className="hero-badge-dot" />
@@ -153,6 +154,8 @@ export default function Home() {
               </a>
             </div>
           </div>
+
+          <HeroVisual />
         </div>
         <div className="hero-scroll-indicator">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
@@ -166,27 +169,53 @@ export default function Home() {
       {/* ──────────────────── SKILLS ──────────────────── */}
       <section className="section" id="skills">
         <div className="container">
-          <ScrollReveal variant="up">
-            <div className="section-header">
-              <div className="section-tag">Expertise</div>
-              <h2 className="section-title">My <span>Technical Skills</span></h2>
-              <p className="section-subtitle">Technologies and tools I've used in my projects and internship.</p>
-            </div>
-          </ScrollReveal>
-          <div className="skills-grid">
-            {SKILLS.map((cat, i) => (
-              <ScrollReveal key={i} variant="up" delay={i * 100}>
-                <div className="skill-category" style={{ height: '100%' }}>
+          <div className="skills-split">
+            <ScrollReveal variant="left">
+              <div className="skills-intro">
+                <div className="section-tag">Expertise</div>
+                <h2 className="section-title">My <span>Technical Skills</span></h2>
+                <p className="section-subtitle">
+                  Technologies and tools I&apos;ve used across university projects, internships, and production deployments.
+                </p>
 
-                  <h3 className="skill-category-title">{cat.title}</h3>
-                  <div className="skill-tags">
-                    {cat.tags.map((tag, j) => (
-                      <span className="skill-tag" key={j}>{tag}</span>
-                    ))}
-                  </div>
+                <div className="stack-bars">
+                  {[
+                    { label: 'Frontend & UI Engineering', pct: 92 },
+                    { label: 'Backend & REST APIs', pct: 86 },
+                    { label: 'Databases & Cloud Hosting', pct: 80 },
+                  ].map((bar) => (
+                    <div className="stack-bar-item" key={bar.label}>
+                      <div className="stack-bar-top">
+                        <span>{bar.label}</span>
+                        <span className="stack-bar-pct">{bar.pct}%</span>
+                      </div>
+                      <div className="stack-bar-track">
+                        <div className="stack-bar-fill" style={{ width: `${bar.pct}%` }} />
+                      </div>
+                    </div>
+                  ))}
                 </div>
-              </ScrollReveal>
-            ))}
+              </div>
+            </ScrollReveal>
+
+            <div className="skills-bento">
+              {SKILLS.map((cat, i) => (
+                <ScrollReveal key={i} variant="up" delay={i * 90}>
+                  <div className="skill-category skill-bento-card" style={{ height: '100%' }}>
+                    <div className="skill-card-head">
+                      <span className="skill-card-icon">{cat.icon}</span>
+                      <span className="skill-card-index">0{i + 1}</span>
+                    </div>
+                    <h3 className="skill-category-title">{cat.title}</h3>
+                    <div className="skill-tags">
+                      {cat.tags.map((tag, j) => (
+                        <span className="skill-tag" key={j}>{tag}</span>
+                      ))}
+                    </div>
+                  </div>
+                </ScrollReveal>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -197,37 +226,33 @@ export default function Home() {
       <section className="section" id="projects">
         <div className="container">
           <ScrollReveal variant="up">
-            <div className="section-header">
-              <div className="section-tag">Portfolio</div>
-              <h2 className="section-title">Featured <span>Projects</span></h2>
-              <p className="section-subtitle">My best work. Each project showcases different aspects of the stack.</p>
+            <div className="section-header-split">
+              <div>
+                <div className="section-tag">Portfolio</div>
+                <h2 className="section-title">Featured <span>Projects</span></h2>
+                <p className="section-subtitle">My best work. Each project showcases different aspects of the stack.</p>
+              </div>
+              <Link to="/projects" className="btn btn-outline" id="view-all-projects-btn">
+                View All Projects →
+              </Link>
             </div>
           </ScrollReveal>
 
           {loadingProjects ? (
             <div className="loading-spinner"><div className="spinner" /><p>Loading projects...</p></div>
           ) : featuredProjects.length > 0 ? (
-            <>
-              <div className="projects-grid">
-                {featuredProjects.map((p, i) => (
-                  <ScrollReveal key={p._id} variant="up" delay={i * 120}>
-                    <ProjectCard project={p} />
-                  </ScrollReveal>
-                ))}
-              </div>
-              <ScrollReveal variant="fade" delay={360}>
-                <div style={{ textAlign: 'center', marginTop: '2.5rem' }}>
-                  <Link to="/projects" className="btn btn-outline" id="view-all-projects-btn">
-                    View All Projects →
-                  </Link>
-                </div>
-              </ScrollReveal>
-            </>
+            <div className="projects-grid">
+              {featuredProjects.map((p, i) => (
+                <ScrollReveal key={p._id} variant="up" delay={i * 120}>
+                  <ProjectCard project={p} />
+                </ScrollReveal>
+              ))}
+            </div>
           ) : (
             <div className="empty-state">
               <div className="empty-state-icon">📂</div>
               <h3>No projects seeded yet</h3>
-              <p>Go to <Link to="/admin" style={{ color: 'var(--accent-secondary)' }}>Admin</Link> → click "Seed Sample Data".</p>
+              <p>Go to <Link to="/admin" style={{ color: 'var(--accent-secondary)' }}>Admin</Link> → click &quot;Seed Sample Data&quot;.</p>
             </div>
           )}
         </div>
@@ -238,36 +263,85 @@ export default function Home() {
       {/* ──────────────────── EDUCATION ──────────────────── */}
       <section className="section" id="education">
         <div className="container">
-          <ScrollReveal variant="up">
-            <div className="section-header">
-              <div className="section-tag">Background</div>
-              <h2 className="section-title">Education &amp; <span>Experience</span></h2>
-              <p className="section-subtitle">My academic journey and professional milestones.</p>
-            </div>
-          </ScrollReveal>
-
-          <div className="timeline" style={{ maxWidth: 720, margin: '0 auto' }}>
-            {EDUCATION.map((item, i) => (
-              <ScrollReveal key={i} variant="left" delay={i * 120}>
-                <div className="timeline-item">
-                  <div className="timeline-card">
-                    <div className="timeline-date">{item.date}</div>
-                    <h3 className="timeline-title">{item.title}</h3>
-                    <div className="timeline-institution">📍 {item.institution}</div>
-                    <p className="timeline-desc">{item.desc}</p>
-                  </div>
+          <div className="education-split">
+            <div className="education-timeline-col">
+              <ScrollReveal variant="left">
+                <div className="section-header-left">
+                  <div className="section-tag">Background</div>
+                  <h2 className="section-title">Education &amp; <span>Experience</span></h2>
+                  <p className="section-subtitle">My academic journey and professional milestones.</p>
                 </div>
               </ScrollReveal>
-            ))}
-          </div>
 
-          <ScrollReveal variant="fade" delay={360}>
-            <div style={{ textAlign: 'center', marginTop: '2rem' }}>
-              <Link to="/experience" className="btn btn-outline" id="view-experience-btn">
-                Full Experience Timeline →
-              </Link>
+              <div className="timeline">
+                {EDUCATION.map((item, i) => (
+                  <ScrollReveal key={i} variant="left" delay={i * 100}>
+                    <div className="timeline-item">
+                      <div className="timeline-card">
+                        <div className="timeline-date">{item.date}</div>
+                        <h3 className="timeline-title">{item.title}</h3>
+                        <div className="timeline-institution">📍 {item.institution}</div>
+                        <p className="timeline-desc">{item.desc}</p>
+                      </div>
+                    </div>
+                  </ScrollReveal>
+                ))}
+              </div>
             </div>
-          </ScrollReveal>
+
+            <ScrollReveal variant="right" delay={140}>
+              <aside className="journey-panel">
+                <div className="journey-panel-glow" aria-hidden="true" />
+                <div className="journey-panel-badge">Growth Trajectory</div>
+                <h3 className="journey-panel-title">From First Line of Code to Full-Stack Systems</h3>
+                <p className="journey-panel-desc">
+                  Building real-world web applications while pursuing Software Engineering at Cambodia University of Technology.
+                </p>
+
+                <div className="journey-constellation" aria-hidden="true">
+                  <svg viewBox="0 0 320 150" fill="none" className="journey-svg">
+                    <defs>
+                      <linearGradient id="journeyLine" x1="0%" y1="100%" x2="100%" y2="0%">
+                        <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.35" />
+                        <stop offset="50%" stopColor="#2563eb" stopOpacity="0.9" />
+                        <stop offset="100%" stopColor="#60a5fa" stopOpacity="1" />
+                      </linearGradient>
+                    </defs>
+                    <path
+                      d="M 28 118 C 85 112, 95 74, 148 76 C 195 78, 215 44, 290 28"
+                      stroke="url(#journeyLine)"
+                      strokeWidth="3"
+                      strokeLinecap="round"
+                    />
+                    <circle cx="28" cy="118" r="6" fill="#38bdf8" />
+                    <circle cx="110" cy="92" r="6" fill="#3b82f6" />
+                    <circle cx="202" cy="60" r="7" fill="#2563eb" />
+                    <circle cx="290" cy="28" r="9" fill="#60a5fa" opacity="0.25" />
+                    <circle cx="290" cy="28" r="5" fill="#60a5fa" />
+                    <text x="16" y="140" fill="currentColor" fontSize="10" opacity="0.65">2022</text>
+                    <text x="98" y="114" fill="currentColor" fontSize="10" opacity="0.65">2024</text>
+                    <text x="190" y="82" fill="currentColor" fontSize="10" opacity="0.65">2026</text>
+                    <text x="274" y="16" fill="currentColor" fontSize="10" opacity="0.9">2028</text>
+                  </svg>
+                </div>
+
+                <div className="journey-stats">
+                  <div className="journey-stat">
+                    <strong>B.Sc.</strong>
+                    <span>Software Engineering</span>
+                  </div>
+                  <div className="journey-stat">
+                    <strong>Phnom Penh</strong>
+                    <span>Based in Cambodia</span>
+                  </div>
+                </div>
+
+                <Link to="/experience" className="btn btn-primary" style={{ width: '100%', justifyContent: 'center' }} id="view-experience-btn">
+                  Full Experience Timeline →
+                </Link>
+              </aside>
+            </ScrollReveal>
+          </div>
         </div>
       </section>
 
@@ -277,10 +351,10 @@ export default function Home() {
       <section className="section" id="contact">
         <div className="container">
           <ScrollReveal variant="up">
-            <div className="section-header">
+            <div className="section-header-left">
               <div className="section-tag">Get In Touch</div>
-              <h2 className="section-title">Let's <span>Connect</span></h2>
-              <p className="section-subtitle">Have a project in mind? Want to collaborate? I'd love to hear from you!</p>
+              <h2 className="section-title">Let&apos;s <span>Connect</span></h2>
+              <p className="section-subtitle">Have a project in mind? Want to collaborate? I&apos;d love to hear from you!</p>
             </div>
           </ScrollReveal>
 

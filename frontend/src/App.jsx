@@ -5,7 +5,6 @@ import { ThemeProvider } from './context/ThemeContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import CommandPalette from './components/CommandPalette';
-import Terminal from './components/Terminal';
 import CustomCursor from './components/CustomCursor';
 import ScrollProgress from './components/ScrollProgress';
 import Particles from './components/Particles';
@@ -23,7 +22,6 @@ import './index.css';
 
 function AppContent() {
   const [paletteOpen, setPaletteOpen] = useState(false);
-  const [terminalOpen, setTerminalOpen] = useState(false);
 
   // Global keyboard shortcuts
   useEffect(() => {
@@ -31,10 +29,6 @@ function AppContent() {
       if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
         e.preventDefault();
         setPaletteOpen((o) => !o);
-      }
-      if ((e.ctrlKey || e.metaKey) && e.key === '`') {
-        e.preventDefault();
-        setTerminalOpen((o) => !o);
       }
     };
     window.addEventListener('keydown', handler);
@@ -52,10 +46,7 @@ function AppContent() {
       <ScrollProgress />
       <CustomCursor />
 
-      <Navbar
-        onOpenPalette={() => setPaletteOpen(true)}
-        onOpenTerminal={() => setTerminalOpen(true)}
-      />
+      <Navbar onOpenPalette={() => setPaletteOpen(true)} />
 
       <main className="main-content">
         <PageTransition>
@@ -73,20 +64,8 @@ function AppContent() {
 
       <Footer />
 
-      {/* Terminal Trigger FAB */}
-      <button
-        className="terminal-trigger"
-        onClick={() => setTerminalOpen(true)}
-        title="Open Terminal (Ctrl+`)"
-        id="terminal-fab-btn"
-      >
-        <span className="terminal-trigger-dot" />
-        <span style={{ fontFamily: 'var(--font-mono)' }}>~$ terminal</span>
-      </button>
-
       {/* Overlays */}
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
-      <Terminal open={terminalOpen} onClose={() => setTerminalOpen(false)} />
 
       <Toaster
         position="bottom-left"
