@@ -1,6 +1,15 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
+
+const getPhnomPenhTime = () =>
+  new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Phnom_Penh',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false,
+  }).format(new Date());
 
 const NODE_COUNT = 130;
 
@@ -34,8 +43,14 @@ for (let i = 0; i < SPHERE_POINTS.length; i++) {
 export default function ExperienceVisual() {
   const canvasRef = useRef(null);
   const { theme } = useTheme();
+  const [localTime, setLocalTime] = useState(getPhnomPenhTime);
   const dragRef = useRef({ active: false, lastX: 0, lastY: 0, vx: 0.0045, vy: 0 });
   const angleRef = useRef({ y: 0.4, x: 0.25 });
+
+  useEffect(() => {
+    const id = setInterval(() => setLocalTime(getPhnomPenhTime()), 1000);
+    return () => clearInterval(id);
+  }, []);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -199,7 +214,7 @@ export default function ExperienceVisual() {
   return (
     <aside className="globe-panel">
       <div className="globe-hud-top">
-        <span className="globe-coord">11.5564° N, 104.9282° E</span>
+        <span className="globe-coord">{localTime} ICT</span>
         <span className="globe-loc">
           <span className="globe-loc-dot" />
           Phnom Penh · UTC+7
