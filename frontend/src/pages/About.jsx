@@ -38,8 +38,8 @@ const FUN_FACTS = [
 const INFO_ITEMS = [
   { label: 'Student ID', value: PERSONAL.studentId, icon: <IconGraduationCap size={16} /> },
   { label: 'Location', value: PERSONAL.location, icon: <IconMapPin size={16} /> },
-  { label: 'Email', value: PERSONAL.email, icon: <IconMail size={16} /> },
-  { label: 'Telegram', value: PERSONAL.phone, icon: <IconSend size={16} /> },
+  { label: 'Email', value: PERSONAL.email, icon: <IconMail size={16} />, href: `mailto:${PERSONAL.email}` },
+  { label: 'Telegram', value: PERSONAL.telegramHandle, icon: <IconSend size={16} />, href: PERSONAL.telegram, external: true },
   { label: 'Experience', value: '3+ Years', icon: <IconClock size={16} /> },
   { label: 'Graduation', value: '2028 (Expected)', icon: <IconAward size={16} /> },
 ];
@@ -95,7 +95,18 @@ export default function About() {
                         <span style={{ color: 'var(--accent-secondary)', flexShrink: 0, width: '1.25rem', marginTop: '2px', display: 'flex' }}>{item.icon}</span>
                         <div>
                           <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px' }}>{item.label}</div>
-                          <div style={{ fontSize: '0.88rem', color: 'var(--text-primary)' }}>{item.value}</div>
+                          {item.href ? (
+                            <a
+                              href={item.href}
+                              target={item.external ? '_blank' : undefined}
+                              rel={item.external ? 'noopener noreferrer' : undefined}
+                              style={{ fontSize: '0.88rem', color: 'var(--text-primary)', textDecoration: 'none' }}
+                            >
+                              {item.value}
+                            </a>
+                          ) : (
+                            <div style={{ fontSize: '0.88rem', color: 'var(--text-primary)' }}>{item.value}</div>
+                          )}
                         </div>
                       </div>
                     ))}
@@ -160,7 +171,7 @@ export default function About() {
                   </div>
                   <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
                     <a href="/resume.pdf" download="NgornVimean_Resume.pdf" className="btn btn-primary" id="about-download-resume-btn">Download Résumé</a>
-                    <a href="/#contact" className="btn btn-outline" id="about-contact-btn">Get in Touch</a>
+                    <a href={PERSONAL.telegram} target="_blank" rel="noopener noreferrer" className="btn btn-outline" id="about-contact-btn">Get in Touch</a>
                   </div>
                 </div>
               </ScrollReveal>
