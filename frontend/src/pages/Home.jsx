@@ -4,6 +4,7 @@ import ProjectCard from '../components/ProjectCard';
 import ContactForm from '../components/ContactForm';
 import ScrollReveal from '../components/ScrollReveal';
 import HeroVisual from '../components/HeroVisual';
+import ExperienceVisual from '../components/ExperienceVisual';
 import {
   IconCode,
   IconServer,
@@ -302,56 +303,7 @@ export default function Home() {
             </div>
 
             <ScrollReveal variant="right" delay={140}>
-              <aside className="journey-panel">
-                <div className="journey-panel-glow" aria-hidden="true" />
-                <div className="journey-panel-badge">Growth Trajectory</div>
-                <h3 className="journey-panel-title">From First Line of Code to Full-Stack Systems</h3>
-                <p className="journey-panel-desc">
-                  Building real-world web applications while pursuing Software Engineering at Cambodia University of Technology.
-                </p>
-
-                <div className="journey-constellation" aria-hidden="true">
-                  <svg viewBox="0 0 320 150" fill="none" className="journey-svg">
-                    <defs>
-                      <linearGradient id="journeyLine" x1="0%" y1="100%" x2="100%" y2="0%">
-                        <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.35" />
-                        <stop offset="50%" stopColor="#2563eb" stopOpacity="0.9" />
-                        <stop offset="100%" stopColor="#60a5fa" stopOpacity="1" />
-                      </linearGradient>
-                    </defs>
-                    <path
-                      d="M 28 118 C 85 112, 95 74, 148 76 C 195 78, 215 44, 290 28"
-                      stroke="url(#journeyLine)"
-                      strokeWidth="3"
-                      strokeLinecap="round"
-                    />
-                    <circle cx="28" cy="118" r="6" fill="#38bdf8" />
-                    <circle cx="110" cy="92" r="6" fill="#3b82f6" />
-                    <circle cx="202" cy="60" r="7" fill="#2563eb" />
-                    <circle cx="290" cy="28" r="9" fill="#60a5fa" opacity="0.25" />
-                    <circle cx="290" cy="28" r="5" fill="#60a5fa" />
-                    <text x="16" y="140" fill="currentColor" fontSize="10" opacity="0.65">2022</text>
-                    <text x="98" y="114" fill="currentColor" fontSize="10" opacity="0.65">2024</text>
-                    <text x="190" y="82" fill="currentColor" fontSize="10" opacity="0.65">2026</text>
-                    <text x="274" y="16" fill="currentColor" fontSize="10" opacity="0.9">2028</text>
-                  </svg>
-                </div>
-
-                <div className="journey-stats">
-                  <div className="journey-stat">
-                    <strong>B.Sc.</strong>
-                    <span>Software Engineering</span>
-                  </div>
-                  <div className="journey-stat">
-                    <strong>Phnom Penh</strong>
-                    <span>Based in Cambodia</span>
-                  </div>
-                </div>
-
-                <Link to="/experience" className="btn btn-primary" style={{ width: '100%', justifyContent: 'center' }} id="view-experience-btn">
-                  Full Experience Timeline →
-                </Link>
-              </aside>
+              <ExperienceVisual />
             </ScrollReveal>
           </div>
         </div>
