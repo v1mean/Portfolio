@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { getProject } from '../api/api';
+import { getProject, resolveAssetUrl } from '../api/api';
 import { projectDetails } from '../data/projectDetails';
 import toast from 'react-hot-toast';
 
@@ -24,12 +24,8 @@ export default function ProjectDetailsPage() {
   useEffect(() => {
     if (project?.screenshots) {
       project.screenshots.forEach(src => {
-        const img1 = new Image();
-        img1.src = src.startsWith('http') ? src : `http://localhost:5000${src}`;
-        
-        // Preload local fallback as well
-        const img2 = new Image();
-        img2.src = src;
+        const img = new Image();
+        img.src = resolveAssetUrl(src);
       });
     }
   }, [project]);
@@ -168,7 +164,7 @@ export default function ProjectDetailsPage() {
                 {project.screenshots.map((src, idx) => (
                   <img 
                     key={`fg-${idx}`}
-                    src={src.startsWith('http') ? src : `http://localhost:5000${src}`} 
+                    src={resolveAssetUrl(src)} 
                     alt={`${project.title} screenshot ${idx + 1}`} 
                     style={{ 
                       position: 'absolute',
@@ -179,15 +175,12 @@ export default function ProjectDetailsPage() {
                       opacity: currentImageIndex === idx ? 1 : 0,
                       transition: 'opacity 1s ease-in-out'
                     }}
-                    onError={(e) => {
-                      if (e.target.src.includes(':5000')) e.target.src = src;
-                    }}
                   />
                 ))}
               </>
             ) : project.imageUrl ? (
               <img 
-                src={project.imageUrl.startsWith('http') ? project.imageUrl : `http://localhost:5000${project.imageUrl}`} 
+                src={resolveAssetUrl(project.imageUrl)} 
                 alt={project.title} 
                 style={{ width: '100%', height: '100%', objectFit: 'contain' }}
               />

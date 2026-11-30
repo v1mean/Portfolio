@@ -1,7 +1,24 @@
 import axios from 'axios';
 
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.PROD ? '/api' : 'http://localhost:5000/api');
+
+const BACKEND_ORIGIN = API_BASE_URL.replace(/\/api\/?$/, '');
+
+export const resolveAssetUrl = (src) => {
+  if (!src) return '';
+  if (src.startsWith('http://') || src.startsWith('https://') || src.startsWith('data:')) {
+    return src;
+  }
+  if (src.startsWith('/uploads/')) {
+    return `${BACKEND_ORIGIN}${src}`;
+  }
+  return src;
+};
+
 const API = axios.create({
-  baseURL: import.meta.env.PROD ? '/api' : (import.meta.env.VITE_API_URL || 'http://localhost:5000/api'),
+  baseURL: API_BASE_URL,
 });
 
 // Add interceptor to attach JWT token

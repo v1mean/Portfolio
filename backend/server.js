@@ -7,11 +7,7 @@ require('dotenv').config();
 const app = express();
 
 // Middleware
-// Allow all origins in production, or specific frontend IP if needed
-app.use(cors({
-  origin: '*',
-  credentials: true,
-}));
+app.use(cors());
 app.use(express.json());
 
 // Routes

@@ -1,5 +1,6 @@
 import { useRef, useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { resolveAssetUrl } from '../api/api';
 
 const PROJECT_EMOJIS = {
   Web: '🌐',
@@ -78,7 +79,7 @@ export default function ProjectCard({ project, onEdit, onDelete, isAdmin = false
         <div className="project-card-image" style={{ position: 'relative', overflow: 'hidden' }}>
           {project.screenshots && project.screenshots.length > 0 ? (
             project.screenshots.map((src, idx) => {
-              const imgSrc = src.startsWith('http') ? src : (import.meta.env.PROD ? src : `http://localhost:5000${src}`);
+              const imgSrc = resolveAssetUrl(src);
               return (
                 <img 
                   key={idx}
@@ -104,7 +105,7 @@ export default function ProjectCard({ project, onEdit, onDelete, isAdmin = false
             })
           ) : project.imageUrl ? (
             <img 
-              src={project.imageUrl.startsWith('http') ? project.imageUrl : (import.meta.env.PROD ? project.imageUrl : `http://localhost:5000${project.imageUrl}`)} 
+              src={resolveAssetUrl(project.imageUrl)} 
               alt={project.title} 
               style={{ width: '100%', height: '100%', objectFit: 'cover' }}
             />
