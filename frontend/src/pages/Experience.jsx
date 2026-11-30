@@ -1,5 +1,4 @@
 import ScrollReveal from '../components/ScrollReveal';
-import { IconCode, IconCloud, IconLayers, IconDatabase } from '../components/Icons';
 
 const TIMELINE = [
   {
@@ -47,13 +46,6 @@ const TIMELINE = [
     tags: ['Mathematics', 'Sciences'],
     status: 'Completed',
   },
-];
-
-const CERTIFICATIONS = [
-  { icon: <IconCode size={18} />, title: 'Meta Front-End Developer', issuer: 'Coursera / Meta', year: '2023', color: '#0066ff' },
-  { icon: <IconCloud size={18} />, title: 'AWS Cloud Practitioner', issuer: 'Amazon Web Services', year: '2024', color: '#ff9900' },
-  { icon: <IconLayers size={18} />, title: 'Python for Everybody', issuer: 'Coursera / UMich', year: '2022', color: '#306998' },
-  { icon: <IconDatabase size={18} />, title: 'MongoDB Basics', issuer: 'MongoDB University', year: '2023', color: '#13aa52' },
 ];
 
 const TYPE_COLORS = {
@@ -128,32 +120,6 @@ export default function Experience() {
                 </ScrollReveal>
               ))}
             </div>
-          </div>
-
-          {/* Certifications header */}
-          <ScrollReveal variant="up">
-            <div className="section-header" style={{ marginBottom: '2rem' }}>
-              <div className="section-tag">Certifications</div>
-              <h2 className="section-title">Courses &amp; <span>Certificates</span></h2>
-            </div>
-          </ScrollReveal>
-
-          {/* Cert cards staggered scale */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '1.25rem', maxWidth: 800, margin: '0 auto 3rem' }}>
-            {CERTIFICATIONS.map((cert, i) => (
-              <ScrollReveal key={i} variant="scale" delay={i * 80}>
-                <div className="timeline-card" style={{ display: 'flex', gap: '1rem', alignItems: 'flex-start', height: '100%' }}>
-                  <div style={{ width: 40, height: 40, background: `${cert.color}18`, border: `1px solid ${cert.color}40`, borderRadius: 'var(--radius-md)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: cert.color, flexShrink: 0 }}>
-                    {cert.icon}
-                  </div>
-                  <div>
-                    <div style={{ fontSize: '0.95rem', fontWeight: 700, marginBottom: '0.2rem' }}>{cert.title}</div>
-                    <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{cert.issuer}</div>
-                    <div style={{ fontSize: '0.78rem', color: 'var(--accent-secondary)', fontFamily: 'var(--font-mono)', marginTop: '0.25rem' }}>{cert.year}</div>
-                  </div>
-                </div>
-              </ScrollReveal>
-            ))}
           </div>
 
           {/* Resume banner */}
